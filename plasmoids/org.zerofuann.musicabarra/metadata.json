@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "org.zerofuann.musicabarra",
+    "Name": "Música en la barra ZeroFuann",
+    "Description": "Portada, barras con el audio, canción y avance ondulado; solo aparece mientras suena algo",
+    "Icon": "media-playback-start-symbolic",
+    "Authors": [{ "Name": "ZeroFuann" }],
+    "Category": "Multimedia",
+    "License": "GPL-2.0-or-later",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

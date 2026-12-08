@@ -1,0 +1,8 @@
+# ZeroFuann: dejar al usuario con sesión leer la BATERÍA del mouse y del teclado.
+# Solo las interfaces de configuración/eventos; NO las interfaces por donde viajan
+# las teclas y los clics (así ningún programa puede leer lo que tecleas).
+#
+# Attack Shark X11 (receptor 1d57:fa60), interfaz 2 = eventos (batería, DPI).
+SUBSYSTEM=="hidraw", DEVPATH=="*:1.2/0003:1D57:FA60.*", TAG+="uaccess"
+# AULA F75 (receptor 3554:fa09), interfaz 1 = canal de configuración (reporte 0x13).
+SUBSYSTEM=="hidraw", DEVPATH=="*:1.1/0003:3554:FA09.*", TAG+="uaccess"

@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "org.zerofuann.pantalla",
+    "Name": "Pantalla ZeroFuann",
+    "Description": "Pantalla completa estilo terminal: reloj, música con logo animado, clima, sistema y commits de GitHub",
+    "Icon": "utilities-terminal",
+    "Authors": [{ "Name": "ZeroFuann" }],
+    "Category": "Miscellaneous",
+    "License": "GPL-2.0-or-later",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "org.zerofuann.curvas",
+    "Name": "Curvas ZeroFuann",
+    "Description": "Curvas de nivel en gris que se transforman lento (fundidos entre 6 cuadros)",
+    "Icon": "preferences-desktop-wallpaper",
+    "Authors": [{ "Name": "ZeroFuann" }],
+    "License": "GPL-2.0-or-later",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Wallpaper",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

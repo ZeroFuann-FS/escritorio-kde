@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "org.zerofuann.barra",
+    "Name": "Botón de barra ZeroFuann",
+    "Description": "Botón de la barra con su propia ventana: Wi-Fi, Bluetooth, sonido, brillo, notificaciones, accesos rápidos o reloj",
+    "Icon": "view-app-grid-symbolic",
+    "Authors": [{ "Name": "ZeroFuann" }],
+    "Category": "System Information",
+    "License": "GPL-2.0-or-later",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

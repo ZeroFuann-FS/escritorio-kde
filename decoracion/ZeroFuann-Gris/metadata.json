@@ -1,0 +1,23 @@
+{
+    "KPackageStructure": "aurorae",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "l4k1987@gmail.com",
+                "Name": "l4k1"
+            }
+        ],
+        "Category": "Plasma 6 Window Decorations",
+        "ServiceTypes": [
+            "aurorae"
+        ],
+        "EnabledByDefault": true,
+        "Name": "ZeroFuann Gris",
+        "Description": "Colorful-Dark con los botones en gris (ZeroFuann, 8 dic 2026)",
+        "Id": "ZeroFuann-Gris",
+        "License": "GPL v3",
+        "Version": "1.3",
+        "X-KDE-PluginInfo-blur": true,
+        "X-KPackage-Dependencies": []
+    }
+}

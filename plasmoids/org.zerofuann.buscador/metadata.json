@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.zerofuann.buscador",
+    "Name": "Buscador ZeroFuann",
+    "Description": "Buscador central: apps fijadas, recientes y búsqueda de apps, archivos y comandos",
+    "Icon": "search",
+    "Authors": [{ "Name": "ZeroFuann" }],
+    "Category": "Application Launchers",
+    "License": "GPL-2.0-or-later",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

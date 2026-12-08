@@ -1,0 +1,11 @@
+[Unit]
+Description=Batería del mouse, teclado y Bluetooth para la Pantalla ZeroFuann
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/zerofuann-bateria/bateria.py
+Restart=on-failure
+RestartSec=20
+
+[Install]
+WantedBy=graphical-session.target
