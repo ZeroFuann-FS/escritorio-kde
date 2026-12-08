@@ -49,7 +49,8 @@ PlasmoidItem {
         }
     }
     Kicker.RecentUsageModel { id: recientes; shownItems: Kicker.RecentUsageModel.OnlyDocs; ordering: Kicker.RecentUsageModel.Recent }
-    Kicker.RunnerModel { id: buscador; appletInterface: root; mergeResults: false; favoritesModel: fijadas }
+    // mergeResults: con false (un grupo por runner) el motor de Plasma 6.8 no devuelve nada
+    Kicker.RunnerModel { id: buscador; appletInterface: root; mergeResults: true; favoritesModel: fijadas }
     P5.DataSource { id: ej; engine: "executable"; onNewData: (f, d) => disconnectSource(f) }
 
     // selección aplanada: [{modelo, fila}]
@@ -64,7 +65,7 @@ PlasmoidItem {
             for (let g = 0; g < buscador.count; g++) {
                 const m = buscador.modelForRow(g);
                 if (!m) continue;
-                for (let i = 0; i < Math.min(m.count, g === 0 ? 5 : 3); i++) p.push({ m: m, f: i });
+                for (let i = 0; i < Math.min(m.count, 8); i++) p.push({ m: m, f: i });
             }
         }
         planos = p;
@@ -75,6 +76,8 @@ PlasmoidItem {
     function abrirSel() { const x = planos[sel]; if (x) abrir(x.m, x.f) }
     Timer { id: retraso; interval: 120; onTriggered: root.reconstruir() }
     Connections { target: buscador; function onCountChanged() { retraso.restart() } }
+    // los resultados llegan poco a poco dentro del mismo grupo: se reacomoda mientras escribes
+    Timer { interval: 200; repeat: true; running: ventana.visible && buscador.query.length > 0; onTriggered: root.reconstruir() }
 
     // resalta lo que coincide con lo escrito
     function marcar(texto) {
@@ -260,11 +263,11 @@ PlasmoidItem {
                                 visible: !!sub && sub.count > 0
                                 width: res.width
                                 spacing: root.u * 0.2
-                                Seccion { texto: (grupo.model.display || (grupo.sub ? grupo.sub.name : "")).toUpperCase() }
+                                Seccion { texto: "RESULTADOS" }
                                 Repeater {
                                     model: grupo.sub
                                     delegate: Renglon { required property int index; required property var model
-                                        visible: index < (grupo.index === 0 ? 5 : 3)
+                                        visible: index < 8
                                         modelo: grupo.sub; fila: index; titulo: model.display; detalle: model.description || ""; icono: model.decoration }
                                 }
                             }
