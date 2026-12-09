@@ -80,7 +80,19 @@ La bandeja del sistema se queda viva pero escondida: de ella dependen los avisos
 <p align="center"><img src="img/reloj-monitor.jpg" width="520" alt="Reloj del monitor en Unbounded con punto blanco y punto morado"></p>
 
 - **Curvas ZeroFuann:** fondo animado hecho con un **shader** (GLSL compilado con `qsb`): las curvas de nivel fluyen de forma continua a 24 cuadros por segundo y se pausan solas si hay una ventana maximizada.
+- **Bloqueo y login:** el mismo fondo animado sale en la pantalla de bloqueo y en el inicio de sesión al prender la laptop. Ahí no se pausa nunca.
 - **Reloj ZeroFuann:** la hora en Unbounded (la letra de mi logo), los dígitos ruedan al cambiar y los dos puntos son un punto blanco y uno morado que late.
+
+### Fondo animado en el bloqueo y el login
+
+```bash
+# bloqueo (al suspender o con Meta+L)
+kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.zerofuann.curvas
+# login al prender: corre como el usuario plasmalogin, por eso el fondo va en /usr/share
+sudo ./login/instalar-login.sh
+```
+
+Para regresar el login como estaba: `sudo cp /etc/plasmalogin.conf.antes-curvas /etc/plasmalogin.conf`.
 
 ## Extras
 
@@ -102,6 +114,7 @@ La bandeja del sistema se queda viva pero escondida: de ella dependen los avisos
 escritorio-kde/
 ├── plasmoids/    pantalla, barra (7 ventanas en tipos/), musicabarra, buscador, dock, relojmonitor
 ├── wallpapers/   curvas: QML + shader (curvas.frag/.vert y sus .qsb) + la Z en contorno
+├── login/        instalar-login.sh y plasmalogin.conf (fondo animado en el login)
 ├── fondos/       generar-curvas.py (fondo fijo de la laptop)
 ├── cursor/       generar.py (tema ZeroFuann Pixel)
 ├── captura/      captura.sh, interfaz.qml y acomodar.js (script de KWin)

@@ -7,7 +7,8 @@ import org.kde.taskmanager as TaskManager
 // Fondo animado «Curvas ZeroFuann» (8 dic 2026, v3 con shader). Las curvas de nivel se calculan
 // en la tarjeta de video (../shaders/curvas.frag) y fluyen de forma continua; encima va la Z en
 // contorno (../images/z.png). Se actualiza a 24 cuadros por segundo y se pausa sola si hay una
-// ventana maximizada o en pantalla completa en esta pantalla.
+// ventana maximizada o en pantalla completa en esta pantalla. También sirve en la pantalla de
+// bloqueo y en el login: ahí no hay ventanas que revisar y siempre se anima.
 WallpaperItem {
     id: fondo
 
@@ -33,12 +34,15 @@ WallpaperItem {
         onObjectAdded: fondo.revisar()
         onObjectRemoved: fondo.revisar()
     }
+    // en el bloqueo (kscreenlocker_greet) y el login no se revisan ventanas
+    readonly property bool enEscritorio: Qt.application.name === "plasmashell"
     function revisar() {
+        if (!enEscritorio) { tapado = false; return }
         let t = false;
         for (let i = 0; i < lista.count; i++) { const o = lista.objectAt(i); if (o && o.tapa) { t = true; break } }
         tapado = t;
     }
-    Timer { interval: 2000; running: true; repeat: true; onTriggered: fondo.revisar() }
+    Timer { interval: 2000; running: fondo.enEscritorio; repeat: true; onTriggered: fondo.revisar() }
 
     ShaderEffect {
         id: curvas
