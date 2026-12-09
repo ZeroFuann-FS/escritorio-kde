@@ -52,7 +52,7 @@ El fondo son **curvas de nivel** generadas con `fondos/generar-curvas.py` (Pytho
 
 <p align="center"><img src="img/barra.jpg" width="820" alt="Barra: logo Z a la izquierda, canción al centro, botones y hora a la derecha"></p>
 
-Una sola barra flotante: el logo **Z.** abre el buscador, al centro sale la canción (portada, barras y onda; en pausa un ▶ para reanudar) y a la derecha siete botones del mismo widget, **Botón de barra ZeroFuann**, cada uno con su `tipo`. El botón abierto se pone blanco y muestra su nombre.
+Una sola barra flotante: el logo **Z.** abre el buscador, al centro sale la canción (portada, barras y onda; en pausa un ▶ para reanudar) y a la derecha ocho botones del mismo widget, **Botón de barra ZeroFuann**, cada uno con su `tipo`. El botón abierto se pone blanco y muestra su nombre.
 
 <p align="center"><img src="img/ventanas-barra.jpg" width="820" alt="Ventanas de Calendario, Sonido, Accesos rápidos y Notificaciones"></p>
 
@@ -64,6 +64,7 @@ Una sola barra flotante: el logo **Z.** abre el buscador, al centro sale la canc
 | **Brillo** | Laptop y monitor con el slider partido de M3 y luz nocturna |
 | **Sonido** | Volumen grande, salidas, volumen por app y micrófono |
 | **Wi-Fi** | Red conectada, otras redes y contraseña en línea |
+| **Batería** | Ícono y porcentaje siempre a la vista; adentro el número grande, tiempo restante, salud y modo de energía (Ahorro, Equilibrado, Rendimiento) |
 | **Calendario** | Fecha grande, mes con hoy marcado y festivos de México |
 
 La bandeja del sistema se queda viva pero escondida: de ella dependen los avisos emergentes de notificaciones.

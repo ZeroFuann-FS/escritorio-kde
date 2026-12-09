@@ -13,7 +13,7 @@ PlasmoidItem {
 
     readonly property string tipo: Plasmoid.configuration.tipo || "accesos"
     readonly property var archivos: ({ wifi: "Wifi", bluetooth: "Bluetooth", sonido: "Sonido", brillo: "Brillo",
-                                       notificaciones: "Notificaciones", accesos: "Accesos", reloj: "Reloj" })
+                                       notificaciones: "Notificaciones", accesos: "Accesos", reloj: "Reloj", bateria: "Bateria" })
     Estilo { id: e }
 
     // Datos del tipo (siempre cargados: el botón necesita ícono y estado)
@@ -63,7 +63,7 @@ PlasmoidItem {
 
             Kirigami.Icon {
                 id: icono
-                visible: !!(root.d && root.d.icono) && !boton.conTexto
+                visible: !!(root.d && root.d.icono) && (!boton.conTexto || !!root.d.iconoYTexto)
                 anchors.verticalCenter: parent.verticalCenter
                 width: boton.alto * 0.62; height: width
                 source: root.d ? root.d.icono : ""
